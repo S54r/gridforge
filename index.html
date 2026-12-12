@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GridForge — Native Forge Editable Line-Item Grid for Jira &amp; JSM | DocPulse Labs</title>
+  <meta name="description" content="1-click Runs on Atlassian Forge v3 editable spreadsheet &amp; formula grid for Jira Cloud and Jira Service Management. Built for teams moving off legacy Connect apps before January 31, 2027." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="./">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#0C66E4"/>
+          <rect x="6" y="7" width="20" height="18" rx="2.5" stroke="#fff" stroke-width="2"/>
+          <path d="M6 13H26M6 19H26M14 13V25M20 13V25" stroke="#fff" stroke-width="1.75"/>
+        </svg>
+        GridForge
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="./docs/">Docs</a>
+        <a href="./migrate-from-tgng/">TGNG Migration</a>
+        <a href="#pricing">Pricing</a>
+        <a href="./support/">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Fast, native line-item spreadsheets inside Jira &amp; JSM.</h1>
+        <p class="hero-lead">
+          GridForge is a 100% <strong>Runs on Atlassian</strong> Forge v3 editable table &amp; formula grid for Purchase Orders, IT Hardware Kits, Agency SOW Budgets, and QA Matrices—with instant CSV/XLSX export and JQL-searchable totals.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#live-demo">Try the live grid below</a>
+          <a class="btn btn-secondary" href="./migrate-from-tgng/">Migrate from legacy Connect (Jan 31, 2027)</a>
+        </div>
+        <div class="meta-strip">
+          <span><strong>Runs on Atlassian</strong> (zero external servers)</span>
+          <span><strong>Free</strong> for 1–10 Jira users</span>
+          <span><strong>&lt; 1 KB</strong> JQL rollups (never hits 32 KB property limits)</span>
+          <span>Published by <strong>DocPulse Labs</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section" id="live-demo">
+      <div class="container">
+        <h2>Interactive Jira Issue Panel Preview</h2>
+        <p class="section-sub">
+          Double-click any quantity, unit price, or tax cell below—or navigate with arrow keys, <code>Tab</code>, and <code>Enter</code>. Formulas, column totals, CSV/XLSX export, and JQL rollup sizing run live in your browser.
+        </p>
+        <div class="demo-frame-wrap">
+          <iframe
+            class="demo-frame"
+            src="./demo/index.html?standalone=1&amp;template=po-line-items&amp;issue=PROC-142"
+            title="GridForge interactive spreadsheet preview"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Engineered specifically for Jira Cloud &amp; JSM</h2>
+        <p class="section-sub">
+          Legacy Connect table apps route your line items through third-party servers and face Atlassian Connect End of Support on January 31, 2027. GridForge runs strictly inside Atlassian Forge.
+        </p>
+        <div class="spec-grid">
+          <div class="spec-item">
+            <h3>Spreadsheet keyboard speed</h3>
+            <p>Arrow navigation, direct typing on focused cells, Tab/Shift+Tab row wrapping, 50-step Undo/Redo, and instant inline formula editing.</p>
+          </div>
+          <div class="spec-item">
+            <h3>Client-side formulas &amp; currency</h3>
+            <p><code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>, <code>COUNT</code>, <code>SUMIF</code>, <code>IF</code>, <code>ROUND</code>, and multi-currency formatting (USD, EUR, GBP, CAD, AUD, JPY).</p>
+          </div>
+          <div class="spec-item">
+            <h3>Sharded Forge KVS + JQL rollups</h3>
+            <p>Full rows are compactly sharded in Forge KVS while a strictly &lt;1 KB rollup syncs to Jira Issue Properties so you can query <code>gridforgeTotal &gt; 5000</code> in JQL.</p>
+          </div>
+          <div class="spec-item">
+            <h3>4 starter templates + TGNG CSV import</h3>
+            <p>Start in 1 click with PO Line Items, IT Hardware Kit, Agency SOW Budget, or QA Matrix—or import CSV exported from Table Grid Next Generation.</p>
+          </div>
+          <div class="spec-item">
+            <h3>Jira Issue Panel + JSM Portal</h3>
+            <p>Full keyboard editing for agents in Jira issues, paired with a clean read-only summary and CSV/XLSX download panel for JSM Portal requesters.</p>
+          </div>
+          <div class="spec-item">
+            <h3>Honest, focused scope</h3>
+            <p>GridForge focuses 100% on native Jira &amp; JSM line-item grids with zero external egress. If your team requires live external Oracle/SQL database connectors, GridForge is intentionally not built for external DB polling.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <h2>Simple, transparent Atlassian Marketplace pricing</h2>
+        <p class="section-sub">
+          Paid via Atlassian with a 30-day free evaluation and free-forever usage for teams of 1–10 users.
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Jira Cloud User Tier</th>
+              <th class="num">Monthly Price (USD)</th>
+              <th class="num">Effective Cost / User</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 – 10 users</td>
+              <td class="num"><strong>$0 / mo</strong></td>
+              <td class="num">$0.00</td>
+              <td>Free forever for small teams &amp; evaluation</td>
+            </tr>
+            <tr>
+              <td>11 – 100 users</td>
+              <td class="num"><strong>$0.45 / user / mo</strong></td>
+              <td class="num">$0.45</td>
+              <td>e.g. $45/mo at 100 users</td>
+            </tr>
+            <tr>
+              <td>101 – 250 users</td>
+              <td class="num"><strong>$100 / mo flat</strong></td>
+              <td class="num">$0.40 at 250</td>
+              <td>Predictable flat band for mid-market teams</td>
+            </tr>
+            <tr>
+              <td>251 – 500 users</td>
+              <td class="num"><strong>$180 / mo flat</strong></td>
+              <td class="num">$0.36 at 500</td>
+              <td>Predictable flat band for scaling orgs</td>
+            </tr>
+            <tr>
+              <td>501+ users</td>
+              <td class="num"><strong>Volume tiers</strong></td>
+              <td class="num">Scales down to $0.12</td>
+              <td>Standard Atlassian Marketplace tiered schedule</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>© 2026 DocPulse Labs. GridForge for Jira Cloud &amp; JSM.</span>
+      <div class="footer-links">
+        <a href="./docs/">Documentation</a>
+        <a href="./migrate-from-tgng/">TGNG Migration Guide</a>
+        <a href="./privacy/">Privacy Policy</a>
+        <a href="./terms/">Terms of Service</a>
+        <a href="./support/">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
