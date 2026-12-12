@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Migrating Line-Item Tables from Legacy Connect Apps (TGNG) to Forge Before Jan 31, 2027 | GridForge</title>
+  <meta name="description" content="Step-by-step guide to migrating operational line-item tables from legacy Connect apps like Table Grid Next Generation to Runs-on-Atlassian Forge before January 31, 2027." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../">GridForge</a>
+      <nav class="nav">
+        <a href="../docs/">Docs</a>
+        <a href="../migrate-from-tgng/" aria-current="page">TGNG Migration</a>
+        <a href="../#pricing">Pricing</a>
+        <a href="../support/">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container prose">
+      <h1>Migrating Line-Item Tables from Legacy Connect Apps to Runs-on-Atlassian Forge Before Jan 31, 2027</h1>
+      <p>
+        Atlassian Connect reaches End of Support on <strong>January 31, 2027</strong>. Jira and Jira Service Management admins who rely on legacy Connect-based table apps such as <em>Table Grid Next Generation (TGNG)</em> are seeing legacy notices in Atlassian Admin and evaluating Forge-native replacements.
+      </p>
+
+      <div class="callout callout-warn">
+        <strong>Scope check before you migrate:</strong> GridForge is built strictly for <strong>native Jira Cloud &amp; JSM operational line-item grids</strong> (Purchase Orders, IT Hardware Kits, Agency SOW Budgets, QA Matrices) stored 100% inside Atlassian Forge. GridForge does <em>not</em> connect to external Oracle, PostgreSQL, or SQL Server databases. If you only need fast editable grids, formulas, CSV/XLSX export, and JQL totals inside Jira, GridForge is a clean 1-click upgrade.
+      </div>
+
+      <h2>Why teams switch to a Runs-on-Atlassian Forge grid</h2>
+      <ul>
+        <li><strong>Zero external servers or third-party databases:</strong> Every row and column definition stays inside Atlassian Forge Key-Value Storage (KVS) on Atlassian infrastructure.</li>
+        <li><strong>Zero 32 KB Jira Issue Property errors:</strong> GridForge shards full row payloads in Forge KVS and writes only a compact <code>&lt; 1 KB</code> JQL rollup summary to Jira Issue Properties.</li>
+        <li><strong>Lower predictable cost:</strong> Free for 1–10 users, <code>$0.45/user/mo</code> for 11–100 users, <code>$100/mo</code> flat for 101–250 users, and <code>$180/mo</code> flat for 251–500 users.</li>
+      </ul>
+
+      <h2>3-Step Migration Walkthrough (Under 5 Minutes per Active Issue)</h2>
+      <h3>Step 1: Export active grids to CSV</h3>
+      <p>
+        From your legacy Connect grid on any active Jira issue (open Purchase Orders, active onboarding requests, or current sprint QA issues), click <strong>Export → CSV</strong>. Keep closed historical issues archived or exported to CSV attachments as needed.
+      </p>
+
+      <h3>Step 2: Install GridForge from Atlassian Marketplace</h3>
+      <p>
+        Install <strong>GridForge by DocPulse Labs</strong> in 1 click—no webhook tokens, no external tenant registration, and no outbound allowlist configuration required. GridForge immediately appears in Jira Issues and JSM Portal Request Details.
+      </p>
+
+      <h3>Step 3: 1-Click CSV Import &amp; Formula Wiring</h3>
+      <p>
+        Open the target Jira issue, click <strong>Import CSV (TGNG / Excel)</strong> in the GridForge panel, and drop or paste your CSV file. GridForge automatically detects currency, number, and dropdown columns client-side. Optionally convert your total column to a live formula (e.g. <code>=ROUND(qty * unitPrice, 2)</code>) and check <em>Use for JQL grand total rollup</em>.
+      </p>
+
+      <h2>Updating JQL Filters &amp; Dashboards</h2>
+      <p>
+        GridForge exposes six lightweight JQL aliases via <code>jira:entityProperty</code> so existing Jira queues, approval dashboards, and automation rules continue working cleanly:
+      </p>
+      <pre><code># Find high-value purchase orders awaiting approval
+gridforgeTotal >= 5000 AND gridforgeStatus = "Pending Approval"
+
+# List all JSM hardware requests with attached line items, largest first
+gridforgeRows > 0 AND gridforgeTemplate = "it-hardware-kit" ORDER BY gridforgeTotal DESC
+
+# Filter European currency budgets
+gridforgeCurrency = "EUR" AND gridforgeTotal > 1000</code></pre>
+
+      <p>
+        Need help planning a rollout across a 100–500 user Jira site? Reach out on our <a href="../support/">Support page</a>.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>© 2026 DocPulse Labs.</span>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../docs/">Docs</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+        <a href="../support/">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
