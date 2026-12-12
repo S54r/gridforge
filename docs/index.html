@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — Formulas, JQL Rollups &amp; Architecture | GridForge</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../">GridForge</a>
+      <nav class="nav">
+        <a href="../docs/" aria-current="page">Docs</a>
+        <a href="../migrate-from-tgng/">TGNG Migration</a>
+        <a href="../#pricing">Pricing</a>
+        <a href="../support/">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container prose">
+      <h1>GridForge Documentation</h1>
+      <p>Everything you need to configure columns, formulas, JQL queries, and JSM Portal views in GridForge.</p>
+
+      <h2>Formula Reference</h2>
+      <p>All formulas evaluate 100% client-side in your browser using a safe deterministic parser (zero external calls, zero <code>eval</code>). Reference any column by its <strong>key</strong> (e.g. <code>qty</code>, <code>unitPrice</code>) or Excel-style column letter (<code>A</code>, <code>B</code>, <code>C</code>).</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>Function / Expression</th><th>Example</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Arithmetic</td><td><code>=qty * unitPrice</code></td><td>Supports <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>, and parentheses.</td></tr>
+          <tr><td><code>ROUND(x, digits)</code></td><td><code>=ROUND(qty * unitPrice * (1 + taxPct / 100), 2)</code></td><td>Rounds to the specified decimal precision.</td></tr>
+          <tr><td><code>IF(cond, a, b)</code></td><td><code>=IF(runs &gt; 0, ROUND(((runs - defects) / runs) * 100, 1), 0)</code></td><td>Conditional logic with <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>.</td></tr>
+          <tr><td><code>SUM(col)</code> / <code>AVG(col)</code></td><td><code>=ROUND((ext / SUM(ext)) * 100, 1)</code></td><td>Column-wide sum, average, <code>MIN</code>, <code>MAX</code>, <code>COUNT</code>, and <code>COUNTA</code>.</td></tr>
+          <tr><td><code>SUMIF(col, val, sumCol)</code></td><td><code>=SUMIF(approval, "Approved", lineTotal)</code></td><td>Sums values in <code>sumCol</code> where <code>col</code> matches <code>val</code>.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>JQL Rollup Aliases</h2>
+      <p>Whenever a grid is saved, GridForge stores full sharded rows in Forge KVS and writes a strictly <code>&lt; 1 KB</code> JSON rollup to Jira Issue Property <code>gridforge.rollup</code>:</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>JQL Alias</th><th>Type</th><th>Example Query</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>gridforgeTotal</code></td><td>Number</td><td><code>gridforgeTotal &gt;= 2500</code></td></tr>
+          <tr><td><code>gridforgeSubtotal</code></td><td>Number</td><td><code>gridforgeSubtotal &gt; 1000</code></td></tr>
+          <tr><td><code>gridforgeRows</code></td><td>Number</td><td><code>gridforgeRows &gt; 0</code></td></tr>
+          <tr><td><code>gridforgeCurrency</code></td><td>String</td><td><code>gridforgeCurrency = "EUR"</code></td></tr>
+          <tr><td><code>gridforgeStatus</code></td><td>String</td><td><code>gridforgeStatus = "Pending Approval"</code></td></tr>
+          <tr><td><code>gridforgeTemplate</code></td><td>String</td><td><code>gridforgeTemplate = "po-line-items"</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2>Keyboard Shortcuts</h2>
+      <ul>
+        <li><code>Arrow Keys</code> — Move cell selection across rows and columns</li>
+        <li><code>Tab</code> / <code>Shift + Tab</code> — Move horizontally across cells (wraps across rows)</li>
+        <li><code>Enter</code> / <code>F2</code> / Start typing — Enter inline edit mode immediately</li>
+        <li><code>Escape</code> — Cancel edit without saving</li>
+        <li><code>Cmd/Ctrl + Z</code> / <code>Cmd/Ctrl + Shift + Z</code> — 50-step Undo / Redo</li>
+        <li><code>Cmd/Ctrl + Enter</code> — Insert a new row below the active row</li>
+        <li><code>Cmd/Ctrl + D</code> — Duplicate the active row</li>
+      </ul>
+
+      <h2>JSM Customer Portal Behavior</h2>
+      <p>
+        In Jira Service Management, agents edit line items directly inside the Jira Issue View. Customers viewing their ticket in the JSM Customer Portal see a clean, read-only line-item summary with live totals and client-side CSV/XLSX download buttons—respecting Jira permission boundaries without exposing edit controls to portal requesters.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>© 2026 DocPulse Labs.</span>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../migrate-from-tgng/">TGNG Migration</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+        <a href="../support/">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
