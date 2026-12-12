@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — GridForge by DocPulse Labs</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../">GridForge</a>
+      <nav class="nav">
+        <a href="../docs/">Docs</a>
+        <a href="../migrate-from-tgng/">TGNG Migration</a>
+        <a href="../support/">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="section">
+    <div class="container prose">
+      <h1>Privacy Policy</h1>
+      <p><strong>Effective Date:</strong> December 9, 2026 · <strong>Publisher:</strong> DocPulse Labs</p>
+      <p>
+        GridForge is built exclusively on the <strong>Atlassian Forge</strong> platform and qualifies for Atlassian's <em>Runs on Atlassian</em> architecture.
+      </p>
+      <h2>Data Storage &amp; Zero External Transfer</h2>
+      <ul>
+        <li>GridForge does <strong>not</strong> operate external servers, third-party databases, analytics trackers, or outbound HTTP endpoints.</li>
+        <li>All grid rows, column schemas, and templates are stored exclusively in Atlassian Forge Key-Value Storage (KVS) within your Atlassian Cloud environment.</li>
+        <li>Compact numeric/status rollups (&lt; 1 KB) are stored in Jira Issue Property <code>gridforge.rollup</code> solely to power JQL filtering.</li>
+        <li>Formula evaluation, CSV import, and CSV/XLSX export execute 100% locally inside your browser.</li>
+      </ul>
+      <h2>Data Retention &amp; Deletion</h2>
+      <p>
+        Deleting a grid inside a Jira issue immediately removes all associated KVS shards and clears the Jira Issue Property rollup. Uninstalling GridForge from your Jira Cloud site triggers Atlassian's standard Forge app storage lifecycle cleanup.
+      </p>
+      <h2>Contact</h2>
+      <p>For privacy inquiries or data questions, contact DocPulse Labs via our <a href="../support/">Support page</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container">© 2026 DocPulse Labs.</div></footer>
+</body>
+</html>
